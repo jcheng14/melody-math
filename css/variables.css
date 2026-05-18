@@ -1,0 +1,65 @@
+:root {
+  --bg: #f7f5ef;
+  --card: #ffffff;
+  --ink: #2c2a26;
+  --soft: #6b675e;
+  --accent: #2da38a;
+  --accent-dark: #248471;
+  --accent-soft: #d6efe7;
+  --warn: #e2725b;
+  --warn-soft: #fbe7e0;
+  --good: #6eaa6e;
+  --good-soft: #e9f3e9;
+  --line: #e8e3d8;
+  --gold: #d4a93a;
+  --gold-soft: #fff8e6;
+  --shadow: 0 6px 24px rgba(40,40,40,0.06);
+  --shadow-md: 0 10px 32px rgba(40,40,40,0.10);
+  --shadow-lg: 0 20px 60px rgba(40,40,40,0.18);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'Fira Code', monospace;
+
+  /* Legacy aliases for older components */
+  --color-bg: var(--bg);
+  --color-surface: var(--card);
+  --color-text: var(--ink);
+  --color-text-muted: var(--soft);
+  --color-primary: var(--accent);
+  --color-primary-light: var(--accent-soft);
+  --color-correct: var(--good);
+  --color-correct-light: var(--good-soft);
+  --color-wrong: var(--warn);
+  --color-wrong-light: var(--warn-soft);
+  --color-warning: var(--gold);
+  --color-cat-bg: #fff3e0;
+  --color-cat-accent: #e2725b;
+  --color-rocket-bg: #eef4f3;
+  --color-rocket-accent: #2da38a;
+  --color-health-high: var(--good);
+  --color-health-mid: var(--gold);
+  --color-health-low: var(--warn);
+  --shadow-sm: var(--shadow);
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+  --transition-fast: 150ms ease;
+  --transition-normal: 300ms ease;
+  --transition-slow: 500ms ease;
+}
+
+/* Profile theming */
+body.profile-melody {
+  --profile: #e2725b;
+  --profile-soft: #fbe7e0;
+}
+body.profile-max {
+  --profile: #2da38a;
+  --profile-soft: #d6efe7;
+}

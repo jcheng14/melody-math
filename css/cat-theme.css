@@ -1,0 +1,117 @@
+.cat-scene { background: var(--bg); }
+
+.cat-avatar-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 0 auto;
+  transform-origin: center bottom;
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cat-svg { width: 100%; height: 100%; overflow: visible; }
+
+.cat-state-happy .cat-face { animation: purr 2.2s ease-in-out infinite; }
+.cat-state-hungry .cat-face { animation: wobble 1.2s ease-in-out infinite; }
+.cat-state-hungry .cat-ear-left,
+.cat-state-hungry .cat-ear-right { animation: ears-droop 0.6s ease forwards; }
+.cat-state-sick .cat-face { animation: tremble 0.4s ease infinite; }
+.cat-state-critical .cat-svg { animation: tremble 0.2s ease infinite; }
+
+.cat-bubble {
+  position: absolute;
+  top: -10px;
+  right: -40px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px 12px;
+  font-size: 0.85rem;
+  box-shadow: var(--shadow);
+  animation: slideDown 0.3s ease;
+  white-space: nowrap;
+  color: var(--ink);
+  z-index: 5;
+}
+
+.cat-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 20px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid var(--card);
+}
+
+.cat-tear {
+  position: absolute;
+  width: 8px;
+  height: 11px;
+  background: linear-gradient(180deg, #64b5f6, #2196f3);
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  animation: tear-drop 1.5s ease infinite;
+  z-index: 4;
+}
+
+.cat-tear-left { left: 30%; top: 45%; animation-delay: 0s; }
+.cat-tear-right { left: 60%; top: 45%; animation-delay: 0.7s; }
+
+.cat-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* Cat care scene: cat in a room with bowl */
+.cat-scene-room {
+  position: relative;
+  background: linear-gradient(180deg, #fff7eb 0%, #ffe9d6 100%);
+  border-radius: var(--radius-lg);
+  padding: 20px 16px 16px;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.cat-scene-room::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30%;
+  background: linear-gradient(180deg, transparent, rgba(0,0,0,0.04));
+  pointer-events: none;
+}
+
+.cat-scene-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+.cat-stats-row {
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  margin-top: 12px;
+}
+
+.cat-stats-mini {
+  flex: 1;
+  max-width: 200px;
+  min-width: 140px;
+}
+
+@media (max-width: 600px) {
+  .cat-avatar-container { width: 160px; height: 160px; }
+  .cat-bubble { right: -20px; font-size: 0.78rem; }
+}
