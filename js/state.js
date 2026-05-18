@@ -1,5 +1,6 @@
 import { loadState, saveState, clearState } from './utils/storage.js';
 import { CAT_SCENARIOS, ROCKET_SCENARIOS, pickRandomScenario, findScenarioById } from './scenarios.js';
+import { NARRATIVES, pickNarrativeForScenario } from './narratives.js';
 
 const DEFAULT_PROFILE_STATE = {
   buddy: '🦊',
@@ -12,6 +13,8 @@ const DEFAULT_PROFILE_STATE = {
   session: {
     scene: null,             // 'cat' | 'rocket'
     scenarioId: null,
+    narrativeId: null,
+    storyRead: false,
     startedAt: null,
     completedAt: null,
     problemsAttempted: 0,
@@ -22,6 +25,8 @@ const DEFAULT_PROFILE_STATE = {
     launchesAttempted: 0,
     goalReached: false,
   },
+  lastNarrativeCat: null,
+  lastNarrativeRocket: null,
   // Cat state (mutates during session based on scenario)
   cat: {
     name: 'Whiskers',
@@ -166,14 +171,36 @@ export const GameState = {
     return findScenarioById(pool, state.session.scenarioId);
   },
 
+  getCurrentNarrative() {
+    if (!state.session || !state.session.narrativeId) return null;
+    const list = NARRATIVES[state.session.scenarioId];
+    if (!list) return null;
+    return list.find(n => n.id === state.session.narrativeId) || null;
+  },
+
+  markStoryRead() {
+    state.session.storyRead = true;
+    this.save();
+  },
+
+  shouldShowStory() {
+    if (!state.session) return false;
+    if (state.session.storyRead) return false;
+    return !!state.session.narrativeId;
+  },
+
   startNewSession(scene) {
     const pool = scene === 'cat' ? CAT_SCENARIOS : ROCKET_SCENARIOS;
     const lastKey = scene === 'cat' ? 'lastScenarioCat' : 'lastScenarioRocket';
+    const lastNarrativeKey = scene === 'cat' ? 'lastNarrativeCat' : 'lastNarrativeRocket';
     const scenario = pickRandomScenario(pool, state[lastKey]);
+    const narrative = pickNarrativeForScenario(scenario.id, state[lastNarrativeKey]);
 
     state.session = {
       scene,
       scenarioId: scenario.id,
+      narrativeId: narrative ? narrative.id : null,
+      storyRead: false,
       startedAt: Date.now(),
       completedAt: null,
       problemsAttempted: 0,
@@ -187,6 +214,7 @@ export const GameState = {
 
     state.lastSessionDate = todayStr();
     state[lastKey] = scenario.id;
+    if (narrative) state[lastNarrativeKey] = narrative.id;
     state.totalSessions = (state.totalSessions || 0) + 1;
     state.difficulty = { current: 1, correctRun: 0, wrongRun: 0 };
 

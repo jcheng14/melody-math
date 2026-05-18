@@ -16,7 +16,7 @@ import { createStatsBar, refreshStatsBar } from '../components/stats-bar.js';
 import { createGoalBar, refreshGoalBar } from '../components/goal-bar.js';
 import { showConfetti, showPointsPopup } from '../components/celebration.js';
 import { toast } from '../components/toast.js';
-import { showScenarioIntro, showSessionComplete } from '../components/scenario-intro.js';
+import { showSessionComplete } from '../components/scenario-intro.js';
 
 const COMPONENT_NAMES = {
   fuel: 'Fuel System',
@@ -43,13 +43,17 @@ let sessionStartGalleons = 0;
 
 export function renderRocketGame() {
   if (GameState.needsNewSession('rocket')) {
-    const scenario = GameState.startNewSession('rocket');
+    GameState.startNewSession('rocket');
     sessionStartGalleons = GameState.get('galleons');
-    setTimeout(() => showScenarioIntro(scenario, 'rocket', () => {}), 100);
   } else if (!GameState.get('session.scene')) {
     GameState.startNewSession('rocket');
   }
   if (!sessionStartGalleons) sessionStartGalleons = GameState.get('galleons') - 0;
+
+  if (GameState.shouldShowStory()) {
+    setTimeout(() => navigate('story'), 0);
+    return el('div', { className: 'screen' });
+  }
 
   problems = {};
   currentComponent = null;

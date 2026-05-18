@@ -7,12 +7,14 @@ import { renderTopicSelect } from './screens/topic-select.js';
 import { renderCatGame } from './screens/cat-game.js';
 import { renderRocketGame } from './screens/rocket-game.js';
 import { renderResults } from './screens/results.js';
+import { renderStoryScreen } from './screens/story.js';
 
 const routes = {
   'profile-select': renderProfileSelect,
   'home': renderHome,
   'grade-select': renderGradeSelect,
   'topic-select': renderTopicSelect,
+  'story': renderStoryScreen,
   'cat-game': renderCatGame,
   'rocket-game': renderRocketGame,
   'results': renderResults,

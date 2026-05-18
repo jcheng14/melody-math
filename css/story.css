@@ -1,0 +1,251 @@
+.story-screen {
+  background: var(--bg);
+  padding: 16px;
+}
+
+.story-container {
+  max-width: 720px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.story-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.story-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 28px 26px;
+  box-shadow: var(--shadow);
+  text-align: left;
+  position: relative;
+}
+
+.story-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.story-scenario-tag {
+  display: inline-block;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.story-grade-tag {
+  font-size: 0.75rem;
+  color: var(--soft);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.story-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 18px;
+  color: var(--ink);
+  letter-spacing: -0.02em;
+}
+
+.story-passage {
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.story-paragraph {
+  margin-bottom: 14px;
+}
+
+.story-paragraph:last-child {
+  margin-bottom: 0;
+}
+
+.story-hint {
+  font-size: 0.82rem;
+  color: var(--soft);
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
+  text-align: center;
+}
+
+/* Vocab words */
+.vocab-word {
+  display: inline;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 2px dotted var(--accent);
+  cursor: pointer;
+  padding: 0 1px;
+  transition: background 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.vocab-word:hover {
+  background: var(--accent-soft);
+}
+
+.vocab-tooltip {
+  background: var(--card);
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+  box-shadow: var(--shadow-lg);
+  max-width: 280px;
+  width: max-content;
+  z-index: 500;
+  animation: tooltip-in 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes tooltip-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.vocab-tooltip::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid var(--accent);
+}
+
+.vocab-tooltip::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-bottom: 7px solid var(--card);
+}
+
+.vocab-tooltip-word {
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1rem;
+  margin-bottom: 4px;
+  text-transform: capitalize;
+}
+
+.vocab-tooltip-def {
+  font-size: 0.9rem;
+  color: var(--ink);
+  line-height: 1.4;
+}
+
+/* Mission card */
+.story-mission-card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: 18px 22px;
+  box-shadow: var(--shadow);
+}
+
+.story-mission-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.story-mission-box {
+  flex: 1;
+  min-width: 140px;
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1.5px dashed var(--line);
+  background: var(--bg);
+}
+
+.story-mission-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--soft);
+  margin-bottom: 4px;
+}
+
+.story-mission-value {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.story-urgency-note {
+  font-size: 0.85rem;
+  font-style: italic;
+  margin-top: 12px;
+  text-align: center;
+}
+
+.story-actions {
+  text-align: center;
+  padding-bottom: 32px;
+}
+
+/* Vocab review modal (at session end) */
+.vocab-review {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  max-width: 380px;
+  margin: 16px auto;
+}
+
+.vocab-review-row {
+  display: flex;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg);
+  border-radius: var(--radius-sm);
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.vocab-review-word {
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 100px;
+}
+
+.vocab-review-def {
+  color: var(--ink);
+  flex: 1;
+}
+
+@media (max-width: 600px) {
+  .story-card { padding: 22px 18px; }
+  .story-title { font-size: 1.4rem; }
+  .story-passage { font-size: 1rem; line-height: 1.7; }
+  .story-mission-card { padding: 14px 16px; }
+}

@@ -10,7 +10,7 @@ import { createStatsBar, refreshStatsBar } from '../components/stats-bar.js';
 import { createGoalBar, refreshGoalBar } from '../components/goal-bar.js';
 import { toast } from '../components/toast.js';
 import { showConfetti, showPointsPopup } from '../components/celebration.js';
-import { showScenarioIntro, showSessionComplete } from '../components/scenario-intro.js';
+import { showSessionComplete } from '../components/scenario-intro.js';
 
 let currentProblem = null;
 let catContainer = null;
@@ -28,13 +28,17 @@ const SICK_MESSAGES = ['I feel sick...', 'Help me...', 'I need proper food...'];
 
 export function renderCatGame() {
   if (GameState.needsNewSession('cat')) {
-    const scenario = GameState.startNewSession('cat');
+    GameState.startNewSession('cat');
     sessionStartGalleons = GameState.get('galleons');
-    setTimeout(() => showScenarioIntro(scenario, 'cat', () => {}), 100);
   } else if (!GameState.get('session.scene')) {
     GameState.startNewSession('cat');
   }
   if (!sessionStartGalleons) sessionStartGalleons = GameState.get('galleons') - 0;
+
+  if (GameState.shouldShowStory()) {
+    setTimeout(() => navigate('story'), 0);
+    return el('div', { className: 'screen' });
+  }
 
   const appearance = GameState.getCatAppearance();
   catContainer = createCatAvatar(appearance);
