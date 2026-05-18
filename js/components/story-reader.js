@@ -1,5 +1,6 @@
 import { el } from '../utils/dom.js';
 import { GameState } from '../state.js';
+import { navigate } from '../app.js';
 
 let activeTooltip = null;
 
@@ -91,12 +92,18 @@ export function renderStoryReader(narrative, scenario, scene, onStart) {
       el('div', { className: 'story-header' },
         el('button', {
           className: 'btn btn-ghost',
-          onClick: () => { window.history.back(); },
-        }, '← Back'),
+          onClick: () => { closeTooltip(); navigate('home'); },
+        }, '← Home'),
         el('div', { className: 'profile-pill' },
           el('span', {}, profile.icon),
           el('span', {}, profile.name),
         ),
+        el('button', {
+          className: 'btn btn-ghost',
+          style: { fontSize: '0.85rem' },
+          onClick: () => { closeTooltip(); navigate('profile-select'); },
+          title: 'Switch player',
+        }, '👥 Switch'),
       ),
 
       el('div', { className: 'story-card' },

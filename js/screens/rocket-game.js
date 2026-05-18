@@ -88,7 +88,12 @@ export function renderRocketGame() {
         el('span', { style: { fontWeight: '600', fontSize: '0.9rem' } },
           `🚀 Mission #${GameState.get('rocket.missionNumber')} • ${profile.name}`
         ),
-        el('div', { style: { width: '60px' } }),
+        el('button', {
+          className: 'btn btn-ghost',
+          style: { fontSize: '0.85rem' },
+          onClick: () => navigate('profile-select'),
+          title: 'Switch player',
+        }, '👥 Switch'),
       ),
 
       statsBar,
